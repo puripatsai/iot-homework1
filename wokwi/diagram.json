@@ -3,24 +3,65 @@
   "author": "Mean",
   "editor": "wokwi",
   "parts": [
-    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
-    { "type": "wokwi-led", "id": "ledRed", "top": -90, "left": 180, "attrs": { "color": "red" } },
-    { "type": "wokwi-led", "id": "ledGreen", "top": -90, "left": 240, "attrs": { "color": "green" } },
-    { "type": "wokwi-resistor", "id": "r1", "top": -20, "left": 170, "rotate": 90, "attrs": { "value": "220" } },
-    { "type": "wokwi-resistor", "id": "r2", "top": -20, "left": 230, "rotate": 90, "attrs": { "value": "220" } },
-    { "type": "wokwi-pushbutton", "id": "btn1", "top": 100, "left": 200, "attrs": { "color": "blue" } }
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledRed",
+      "top": -100,
+      "left": 200,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledGreen",
+      "top": -100,
+      "left": 260,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -30,
+      "left": 191,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": -30,
+      "left": 251,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 60,
+      "left": 230,
+      "attrs": { "color": "blue" }
+    }
   ],
   "connections": [
-    [ "esp:TX", "$serialMonitor:RX", "", [] ],
-    [ "esp:RX", "$serialMonitor:TX", "", [] ],
-    [ "esp:26", "r1:1", "red", [] ],
-    [ "r1:2", "ledRed:A", "red", [] ],
-    [ "ledRed:C", "esp:GND.1", "black", [] ],
-    [ "esp:27", "r2:1", "green", [] ],
-    [ "r2:2", "ledGreen:A", "green", [] ],
-    [ "ledGreen:C", "esp:GND.1", "black", [] ],
-    [ "esp:21", "btn1:1.l", "blue", [] ],
-    [ "btn1:2.l", "esp:GND.2", "black", [] ]
+    ["esp:TX", "$serialMonitor:RX", "", []],
+    ["esp:RX", "$serialMonitor:TX", "", []],
+
+    ["esp:26", "r1:1", "red", ["h-20", "v-120", "h250", "*"]],
+    ["r1:2", "ledRed:A", "red", ["v-10", "*"]],
+    ["ledRed:C", "esp:GND.1", "black", ["v20", "h-30", "*"]],
+
+    ["esp:27", "r2:1", "green", ["h-30", "v-135", "h320", "*"]],
+    ["r2:2", "ledGreen:A", "green", ["v-10", "*"]],
+    ["ledGreen:C", "esp:GND.1", "black", ["v30", "h-40", "*"]],
+
+    ["esp:21", "btn1:1.l", "blue", ["h20", "v10", "*"]],
+    ["btn1:2.l", "esp:GND.2", "black", ["h-20", "v-30", "*"]]
   ],
   "dependencies": {}
 }
